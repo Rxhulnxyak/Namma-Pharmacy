@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+dist/
+build/
+.expo/
+*.log
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Sub-project specific
+backend/logs/
+backend/uploads/
+admin/dist/
+mobile/.expo/
+mobile/web-build/
+
+# Miscellaneous
+diagnostics_result.json
+check_admins.js
+check_admins.ts
+create_admins.js
+list_users.js
+test_login.js
+test-mail.js
+test-smtp.js
+testInvoice.ts
+testLogin.ts
+test_api.js
+test_diagnostics.ts
+tmp_check_db.js
+tmp_check_db.ts

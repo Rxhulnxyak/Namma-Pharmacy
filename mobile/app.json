@@ -1,0 +1,77 @@
+{
+  "expo": {
+    "name": "Nexus Pharmacy",
+    "slug": "nexus-pharmacy",
+    "scheme": "nammapharmacy",
+    "version": "1.0.0",
+    "newArchEnabled": false,
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.nammapharmacy",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Nexus Pharmacy needs microphone access for voice input to the AI assistant.",
+        "NSSpeechRecognitionUsageDescription": "Nexus Pharmacy uses speech recognition to convert your voice to text."
+      }
+    },
+    "android": {
+      "package": "com.nammapharmacy",
+      "adaptiveIcon": {
+        "backgroundColor": "#ffffff",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "@react-native-google-signin/google-signin",
+      [
+        "expo-av",
+        {
+          "microphonePermission": "Nexus Pharmacy needs microphone access for voice messages to the AI assistant."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Nexus Pharmacy to access your photos to scan prescriptions.",
+          "cameraPermission": "Allow Nexus Pharmacy to use camera to scan prescriptions."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Nexus Pharmacy to use camera."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "5b8c0a2f-4678-4407-8cb4-37f8ecd119da"
+      }
+    }
+  }
+}

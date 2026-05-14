@@ -1,0 +1,92 @@
+import mongoose, { Schema, Document } from 'mongoose';
+
+export interface IPrescription extends Document {
+  prescriptionId: string;
+  user: mongoose.Types.ObjectId;
+  patientName: string;
+  patientPhone: string;
+  patientEmail: string;
+  imageUrl: string;
+  imagePublicId: string;
+  originalFileName: string;
+  fileType: 'image' | 'pdf';
+  language: string;
+  status: 'pending' | 'under_review' | 'approved' | 'rejected';
+  rejectionReason?: string;
+  pharmacistNotes?: string;
+  translationNotes?: string;
+  notifyPatient: boolean;
+  aiAnalysis?: {
+    medicines: Array<{
+      name: string;
+      dosage: string;
+      frequency: string;
+      duration: string;
+      quantity: number;
+    }>;
+    doctorName?: string;
+    patientName?: string;
+    confidence: number;
+  };
+  uploadedAt: Date;
+  reviewedAt?: Date;
+  reviewedBy?: mongoose.Types.ObjectId;
+  activityLog: Array<{
+    action: string;
+    performedBy: mongoose.Types.ObjectId;
+    note?: string;
+    timestamp: Date;
+  }>;
+}
+
+const PrescriptionSchema: Schema = new Schema({
+  prescriptionId: { type: String, unique: true, required: true },
+  user: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+  patientName: { type: String, required: true },
+  patientPhone: { type: String, required: true },
+  patientEmail: { type: String, required: true },
+  imageUrl: { type: String, required: true },
+  imagePublicId: { type: String, required: true },
+  originalFileName: { type: String },
+  fileType: { type: String, enum: ['image', 'pdf'], required: true },
+  language: { type: String, default: 'English' },
+  status: {
+    type: String,
+    enum: ['pending', 'under_review', 'approved', 'rejected'],
+    default: 'pending'
+  },
+  rejectionReason: { type: String },
+  pharmacistNotes: { type: String },
+  translationNotes: { type: String },
+  notifyPatient: { type: Boolean, default: true },
+  aiAnalysis: {
+    medicines: [{
+      name: String,
+      dosage: String,
+      frequency: String,
+      duration: String,
+      quantity: Number
+    }],
+    doctorName: String,
+    patientName: String,
+    confidence: Number
+  },
+  uploadedAt: { type: Date, default: Date.now },
+  reviewedAt: { type: Date },
+  reviewedBy: { type: Schema.Types.ObjectId, ref: 'User' },
+  activityLog: [{
+    action: String,
+    performedBy: { type: Schema.Types.ObjectId },
+    note: String,
+    timestamp: { type: Date, default: Date.now }
+  }]
+}, {
+  timestamps: true
+});
+
+// High-Performance Indexes
+PrescriptionSchema.index({ user: 1, createdAt: -1 });
+PrescriptionSchema.index({ status: 1, createdAt: -1 });
+PrescriptionSchema.index({ user: 1, status: 1 });
+
+export default mongoose.models.Prescription || mongoose.model<IPrescription>('Prescription', PrescriptionSchema);
